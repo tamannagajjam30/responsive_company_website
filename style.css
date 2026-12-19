@@ -203,3 +203,36 @@ a {
 button {
     cursor: pointer;
 }
+
+/* Icon Section */
+
+.icon-container {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    padding: 30px;
+    background-color: var(--light-brown);
+}
+
+.icon-box {
+    text-align: center;
+    color: var(--dark-brown);
+}
+
+.icon-box i {
+    font-size: 30px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.icon-box p {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+@media (max-width: 480px) {
+    .icon-container {
+        flex-wrap: wrap;
+        gap: 25px;
+    }
+}
