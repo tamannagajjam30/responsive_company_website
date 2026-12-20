@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | NailTheory</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <h2 class="logo">NailTheory</h2>
+
+            <div class="nav-icons">
+
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+
+                <a href="services.html">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Beauty</span>
+                </a>
+
+                <a href="contact.html">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Contact</span>
+                </a>
+
+                <a href="booking.html">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Booking</span>
+                </a>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- Booking Section -->
+    <section class="booking-section">
+
+        <div class="booking-heading">
+            <h1>Book Your Appointment</h1>
+            <p>Beautiful nails are just one appointment away!</p>
+        </div>
+
+        <div class="booking-container">
+
+            <div class="booking-info">
+                <h2>Let's Make Your Nails Beautiful</h2>
+                <p>Choose your favourite service and schedule your visit with NailTheory.</p>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>Mon - Sat: 10:00 AM - 8:00 PM</span>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Visit NailTheory Salon</span>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Easy Appointment Booking</span>
+                </div>
+            </div>
+
+            <!-- Booking Form -->
+            <div class="booking-form">
+                <h2>Appointment Details</h2>
+
+                <form id="bookingForm">
+
+                    <label for="customerName">Full Name</label>
+                    <input type="text" id="customerName"
+                    placeholder="Enter your name" required>
+
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                    placeholder="Enter your email" required>
+
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone"
+                    placeholder="Enter your phone number"
+                    pattern="[0-9]{10}" maxlength="10" required>
+
+                    <label for="service">Select Service</label>
+                    <select id="service" required>
+                        <option value="">Choose a service</option>
+                        <option>Manicure</option>
+                        <option>Nail Extensions</option>
+                        <option>Nail Art</option>
+                        <option>Gel Polish</option>
+                        <option>Nail Care</option>
+                    </select>
+
+                    <label for="date">Appointment Date</label>
+                    <input type="date" id="date" required>
+
+                    <label for="time">Appointment Time</label>
+                    <select id="time" required>
+                        <option value="">Choose a time</option>
+                        <option>10:00 AM</option>
+                        <option>11:00 AM</option>
+                        <option>12:00 PM</option>
+                        <option>02:00 PM</option>
+                        <option>03:00 PM</option>
+                        <option>04:00 PM</option>
+                        <option>05:00 PM</option>
+                        <option>06:00 PM</option>
+                    </select>
+
+                    <label for="message">Additional Message</label>
+                    <textarea id="message"
+                    placeholder="Any special requirements?"></textarea>
+
+                    <button type="submit">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        Book Appointment
+                    </button>
+
+                </form>
+
+                <p id="bookingMessage"></p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="booking-footer">
+        <p>© 2026 NailTheory. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById("bookingForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            document.getElementById("bookingMessage").textContent =
+                "Thank you! Your booking request has been submitted.";
+
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
