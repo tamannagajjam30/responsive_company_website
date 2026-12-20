@@ -5,50 +5,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>NailTheory | Home</title>
 
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-
-    <link rel="stylesheet" href="./style.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <!-- Icon Section -->
 
-<div class="icon-container">
-    <h1 id="n1">NailTheory</h1>
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
 
-    <div class="icon-box">
-        <a href="index.html"><i class="fa-solid fa-house"></a></i>
-        <p> Home</p>
-    </div>
+            <h2 class="logo">NailTheory</h2>
 
-    <div class="icon-box">
-        <i class="fa-solid fa-heart"></i>
-        <p>Beauty</p>
-    </div>
+            <div class="nav-icons">
 
-    <div class="icon-box">
-        <i class="fa-solid fa-phone"> </i>
-        <p>Contact</p>
-    </div>
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
 
-    <div class="icon-box">
-        <i class="fa-solid fa-calendar-check"></i>
-        <p>Booking</p>
-    </div>
+                <a href="services.html">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Beauty</span>
+                </a>
 
-</div>
+                <a href="contact.html">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Contact</span>
+                </a>
 
-   
+                <a href="contact.html">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Booking</span>
+                </a>
+
+            </div>
+
+        </nav>
+    </header>
+
 
     <!-- Hero Section -->
     <section class="hero">
 
-        <div>
-            <p>WELCOME TO NAILTHEORY</p>
+        <div class="hero-content">
+
+            <p class="welcome">WELCOME TO NAILTHEORY</p>
 
             <h1>Beautiful Nails, Beautiful You.</h1>
 
@@ -57,18 +66,24 @@
                 professional care and creative nail art.
             </p>
 
-            <a href="services.html">Explore Services</a>
+            <a href="services.html" class="btn">
+                Explore Services
+            </a>
+
         </div>
 
-        <div>
+        <div class="hero-image">
+
             <img
-                src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800"
-                alt="Beautiful nail art">
+            src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800"
+            alt="Beautiful nail art">
+
         </div>
 
     </section>
 
-    <!-- Introduction Section -->
+
+    <!-- Introduction -->
     <section class="intro">
 
         <h2>Where Beauty Meets Creativity</h2>
@@ -76,15 +91,19 @@
         <p>
             At NailTheory, we believe that beautiful nails
             are a reflection of your personality.
-            We provide creative designs and professional
-            nail care services.
+
+            We provide creative nail designs and professional
+            nail care services to make you feel confident.
         </p>
 
-        <a href="about.html">Know More About Us</a>
+        <a href="about.html" class="btn">
+            Know More
+        </a>
 
     </section>
 
-    <!-- Services Section -->
+
+    <!-- Popular Services -->
     <section class="services">
 
         <h2>Our Popular Services</h2>
@@ -92,37 +111,51 @@
         <div class="service-container">
 
             <div class="service-card">
+
                 <img
-                    src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500"
-                    alt="Manicure">
+                src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500"
+                alt="Manicure">
 
                 <h3>Manicure</h3>
+
                 <p>Give your nails a clean and beautiful look.</p>
+
             </div>
 
+
             <div class="service-card">
+
                 <img
-                    src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=500"
-                    alt="Nail extensions">
+                src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=500"
+                alt="Nail Extensions">
 
                 <h3>Nail Extensions</h3>
+
                 <p>Choose your favourite nail shape and length.</p>
+
             </div>
 
+
             <div class="service-card">
+
                 <img
-                    src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=500"
-                    alt="Nail art">
+                src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=500"
+                alt="Nail Art">
 
                 <h3>Nail Art</h3>
-                <p>Express your personality through creative designs.</p>
+
+                <p>Express yourself through creative nail designs.</p>
+
             </div>
 
         </div>
 
-        <a href="services.html">View All Services</a>
+        <a href="services.html" class="btn">
+            View All Services
+        </a>
 
     </section>
+
 
     <!-- Call To Action -->
     <section class="cta">
@@ -131,9 +164,12 @@
 
         <p>Visit NailTheory and give your nails a beautiful look.</p>
 
-        <a href="contact.html">Book Your Appointment</a>
+        <a href="contact.html" class="btn">
+            Book Appointment
+        </a>
 
     </section>
+
 
     <!-- Footer -->
     <footer>
@@ -146,7 +182,7 @@
 
     </footer>
 
-    <script src="./script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>

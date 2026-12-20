@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NailTheory | Contact</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+
+            <h2 class="logo">NailTheory</h2>
+
+            <div class="nav-icons">
+
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+
+                <a href="services.html">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Beauty</span>
+                </a>
+
+                <a href="contact.html">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Contact</span>
+                </a>
+
+                <a href="contact.html">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Booking</span>
+                </a>
+
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- Banner -->
+    <section class="page-banner">
+
+        <h1>Contact Us</h1>
+
+        <p>We would love to hear from you!</p>
+
+    </section>
+
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+
+        <div class="contact-info">
+
+            <h2>Get In Touch</h2>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Pune, Maharashtra, India
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                hello@nailtheory.in
+            </p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                +91 98765 43210
+            </p>
+
+            <h3>Opening Hours</h3>
+
+            <p>Monday - Saturday: 10 AM - 8 PM</p>
+
+            <p>Sunday: 11 AM - 6 PM</p>
+
+        </div>
+
+
+        <!-- Contact Form -->
+        <div class="contact-form">
+
+            <h2>Book An Appointment</h2>
+
+            <form id="contactForm">
+
+                <label for="name">Full Name</label>
+
+                <input type="text" id="name"
+                placeholder="Enter your name" required>
+
+
+                <label for="email">Email Address</label>
+
+                <input type="email" id="email"
+                placeholder="Enter your email" required>
+
+
+                <label for="phone">Phone Number</label>
+
+                <input type="tel" id="phone"
+                placeholder="Enter your phone number"
+                pattern="[0-9]{10}" required>
+
+
+                <label for="service">Select Service</label>
+
+                <select id="service" required>
+
+                    <option value="">Choose a service</option>
+                    <option>Manicure</option>
+                    <option>Nail Extensions</option>
+                    <option>Nail Art</option>
+                    <option>Gel Polish</option>
+                    <option>Nail Care</option>
+
+                </select>
+
+
+                <label for="message">Message</label>
+
+                <textarea id="message"
+                placeholder="Write your message"
+                rows="4"></textarea>
+
+
+                <button type="submit">Submit</button>
+
+            </form>
+
+            <p id="formMessage"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h2>NailTheory</h2>
+
+        <p>Your Nails, Your Style.</p>
+
+        <p>© 2026 NailTheory. All Rights Reserved.</p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
