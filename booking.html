@@ -153,6 +153,34 @@
             this.reset();
         });
     </script>
+    
+
+<script>
+    // Check whether the customer is logged in
+    async function checkBookingAccess() {
+
+        try {
+            const response = await fetch(
+                'http://127.0.0.1:5001/api/auth/me',
+                {
+                    method: 'GET',
+                    credentials: 'include'
+                }
+            );
+
+            if (!response.ok) {
+                alert('Please login first to book an appointment.');
+                window.location.href = 'login.html';
+            }
+
+        } catch (error) {
+            alert('Unable to verify your login. Please try again.');
+            window.location.href = 'login.html';
+        }
+    }
+
+    checkBookingAccess();
+</script>
 
 </body>
 </html>

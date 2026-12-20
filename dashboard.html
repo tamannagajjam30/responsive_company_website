@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NailTheory - Customer Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #F8F2EB;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #33251E;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: #E8D5C4;
+        }
+
+        #logoutBtn {
+            background-color: #B99478;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        main {
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        .welcome-card {
+            background-color: white;
+            padding: 40px 20px;
+            border-radius: 12px;
+            max-width: 650px;
+            margin: 30px auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .welcome-card h2 {
+            color: #80604B;
+            margin-bottom: 15px;
+        }
+
+        .welcome-card p {
+            color: #33251E;
+            margin-bottom: 20px;
+        }
+
+        .booking-btn {
+            display: inline-block;
+            background-color: #80604B;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .booking-btn:hover {
+            background-color: #33251E;
+        }
+
+        #message {
+            color: #80604B;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>NailTheory</h1>
+        <button id="logoutBtn">Logout</button>
+    </header>
+
+    <main>
+
+        <div class="welcome-card">
+
+            <h2>Welcome, <span id="username">Customer</span>!</h2>
+
+            <p>You have successfully logged in to your NailTheory account.</p>
+
+            <a href="booking.html" class="booking-btn">
+                Book an Appointment
+            </a>
+
+            <p id="message"></p>
+
+        </div>
+
+    </main>
+
+    <script>
+        // Check whether the customer is logged in
+        async function checkLogin() {
+
+            try {
+                const response = await fetch('http://127.0.0.1:5001/api/auth/me', {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+
+                if (!response.ok) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                const data = await response.json();
+
+                document.getElementById('username').textContent =
+                    data.user.username;
+
+            } catch (error) {
+                document.getElementById('message').textContent =
+                    'Unable to connect to the server.';
+            }
+        }
+
+        checkLogin();
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', async function() {
+
+            try {
+                const response = await fetch('http://127.0.0.1:5001/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    window.location.href = 'login.html';
+                } else {
+                    document.getElementById('message').textContent =
+                        'Logout failed. Please try again.';
+                }
+
+            } catch (error) {
+                document.getElementById('message').textContent =
+                    'Unable to connect to the server.';
+            }
+
+        });
+    </script>
+
+</body>
+</html>

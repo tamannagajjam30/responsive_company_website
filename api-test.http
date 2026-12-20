@@ -1,0 +1,26 @@
+
+### Register a new NailTheory customer
+POST http://localhost:5001/api/auth/register
+Content-Type: application/json
+
+{
+    "username": "nailcustomer",
+    "email": "customer@example.com",
+    "password": "Nail@12345"
+}
+
+
+### LOGIN
+POST http://localhost:5001/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "customer@example.com",
+    "password": "Nail@12345"
+}
+
+### GET CUSTOMER PROFILE
+GET http://localhost:5001/api/auth/me
+
+### LOGOUT
+POST http://localhost:5001/api/auth/logout

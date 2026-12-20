@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NailTheory | Register</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Existing Website CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background-color: #F8F2EB;
+        }
+
+        .register-section {
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        .auth-container {
+            background-color: #FFFFFF;
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(51, 37, 30, 0.12);
+        }
+
+        .auth-container h1 {
+            color: #80604B;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .auth-container .subtitle {
+            text-align: center;
+            color: #80604B;
+            margin-bottom: 25px;
+        }
+
+        .auth-container label {
+            display: block;
+            margin-bottom: 8px;
+            color: #33251E;
+            font-weight: 600;
+        }
+
+        .auth-container input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 18px;
+            border: 1px solid #B99478;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .auth-container input:focus {
+            border-color: #80604B;
+        }
+
+        .auth-container button {
+            width: 100%;
+            padding: 13px;
+            background-color: #80604B;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+
+        .auth-container button:hover {
+            background-color: #33251E;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .login-link {
+            margin-top: 22px;
+            text-align: center;
+            color: #33251E;
+        }
+
+        .login-link a {
+            color: #80604B;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .auth-container {
+                padding: 25px;
+            }
+        }
+    </style>
+
+    
+</head>
+
+<body>
+
+
+<header>
+    <nav class="navbar">
+
+        <h2 class="logo">NailTheory</h2>
+
+        <div class="nav-icons">
+
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="services.html">
+                <i class="fa-solid fa-heart"></i>
+                <span>Beauty</span>
+            </a>
+
+            <a href="contact.html">
+                <i class="fa-solid fa-phone"></i>
+                <span>Contact</span>
+            </a>
+
+            <a href="booking.html">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Booking</span>
+            </a>
+
+            <div id="authLinks" style="display: contents;">
+
+                <a href="login.html">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Login</span>
+                </a>
+
+                <a href="register.html">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Register</span>
+                </a>
+
+            </div>
+
+            <div id="userLinks" style="display: none;">
+
+                <a href="dashboard.html">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#" id="navLogout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+</header>
+
+
+
+    <!-- Registration Section -->
+    <section class="register-section">
+
+        <div class="auth-container">
+
+            <h1>Create Account</h1>
+
+            <p class="subtitle">
+                Join NailTheory and enjoy beautiful nails!
+            </p>
+
+            <form id="registerForm">
+
+                <label for="username">Username</label>
+                <input type="text" id="username"
+                placeholder="Enter username" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email"
+                placeholder="Enter email address" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                placeholder="Minimum 8 characters" required>
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                placeholder="Confirm password" required>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+            <p id="message"></p>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Registration JavaScript -->
+    <script>
+        const registerForm = document.getElementById('registerForm');
+
+        registerForm.addEventListener('submit', async function(event) {
+
+            event.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const message = document.getElementById('message');
+
+            if (password !== confirmPassword) {
+                message.style.color = 'red';
+                message.textContent = 'Passwords do not match!';
+                return;
+            }
+
+            if (password.length < 8) {
+                message.style.color = 'red';
+                message.textContent = 'Password must contain at least 8 characters.';
+                return;
+            }
+
+            try {
+                const response = await fetch('http://127.0.0.1:5001/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                message.style.color = response.ok ? 'green' : 'red';
+                message.textContent = data.message;
+
+                if (response.ok) {
+                    registerForm.reset();
+                }
+
+            } catch (error) {
+                message.style.color = 'red';
+                message.textContent = 'Unable to connect to the server. Please try again.';
+            }
+
+        });
+    </script>
+
+
+<script>
+    async function checkUserLogin() {
+
+        const authLinks = document.getElementById('authLinks');
+        const userLinks = document.getElementById('userLinks');
+
+        try {
+            const response = await fetch(
+                'http://127.0.0.1:5001/api/auth/me',
+                {
+                    method: 'GET',
+                    credentials: 'include'
+                }
+            );
+
+            if (response.ok) {
+                authLinks.style.display = 'none';
+                userLinks.style.display = 'contents';
+            } else {
+                authLinks.style.display = 'contents';
+                userLinks.style.display = 'none';
+            }
+
+        } catch (error) {
+            authLinks.style.display = 'contents';
+            userLinks.style.display = 'none';
+        }
+    }
+
+    checkUserLogin();
+
+    document.getElementById('navLogout').addEventListener('click', async function(event) {
+
+        event.preventDefault();
+
+        try {
+            const response = await fetch(
+                'http://127.0.0.1:5001/api/auth/logout',
+                {
+                    method: 'POST',
+                    credentials: 'include'
+                }
+            );
+
+            if (response.ok) {
+                window.location.href = 'login.html';
+            } else {
+                alert('Logout failed. Please try again.');
+            }
+
+        } catch (error) {
+            alert('Unable to connect to the server.');
+        }
+
+    });
+</script>
+
+</body>
+</html>
