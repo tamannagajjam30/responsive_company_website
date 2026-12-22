@@ -615,3 +615,55 @@ footer h2 {
         justify-content: center;
     }
 }
+
+
+/* MY BOOKINGS PAGE */
+
+.my-bookings-container {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 40px;
+    background-color: #F8F2EB;
+    border-radius: 15px;
+    text-align: center;
+    min-height: 350px;
+}
+
+.my-bookings-container h1 {
+    color: #80604B;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.my-bookings-container p {
+    color: #33251E;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+#bookingsList {
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #E8D5C4;
+    margin-top: 30px;
+}
+
+#bookingsList p {
+    color: #80604B;
+    margin: 0;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .my-bookings-container {
+        margin: 30px 15px;
+        padding: 25px 15px;
+    }
+
+    .my-bookings-container h1 {
+        font-size: 25px;
+    }
+}
+

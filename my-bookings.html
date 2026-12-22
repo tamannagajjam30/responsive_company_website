@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NailTheory | My Bookings</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <h2 class="logo">NailTheory</h2>
+
+            <div class="nav-icons">
+
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+
+                <a href="services.html">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Beauty</span>
+                </a>
+
+                <a href="contact.html">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Contact</span>
+                </a>
+
+                <a href="booking.html">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Booking</span>
+                </a>
+
+                <a href="dashboard.html">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#" id="navLogout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="my-bookings-container">
+
+        <h1>My Bookings</h1>
+
+        <p>View and manage your nail salon appointments.</p>
+
+        <div id="bookingsList">
+            <p>Loading your bookings...</p>
+        </div>
+
+    </main>
+
+    <script>
+        async function loadMyBookings() {
+
+            try {
+                const response = await fetch(
+                    'http://127.0.0.1:5001/api/auth/me',
+                    {
+                        method: 'GET',
+                        credentials: 'include'
+                    }
+                );
+
+                if (!response.ok) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                document.getElementById('bookingsList').innerHTML =
+                    '<p>Your bookings will appear here.</p>';
+
+            } catch (error) {
+                console.log(error);
+
+                document.getElementById('bookingsList').innerHTML =
+                    '<p>Unable to load your bookings.</p>';
+            }
+        }
+
+        loadMyBookings();
+
+        document.getElementById('navLogout').addEventListener('click', async function (e) {
+            e.preventDefault();
+
+            try {
+                await fetch('http://127.0.0.1:5001/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+
+                window.location.href = 'login.html';
+
+            } catch (error) {
+                alert('Logout failed. Please try again.');
+            }
+        });
+    </script>
+
+</body>
+</html>

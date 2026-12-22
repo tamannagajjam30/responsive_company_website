@@ -18,35 +18,57 @@
 
     <!-- Navigation -->
     <header>
-        <nav class="navbar">
+       
+<nav class="navbar">
+    <h2 class="logo">NailTheory</h2>
 
-            <h2 class="logo">NailTheory</h2>
+    <div class="nav-icons">
+        <a href="index.html">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
 
-            <div class="nav-icons">
+        <a href="services.html">
+            <i class="fa-solid fa-heart"></i>
+            <span>Beauty</span>
+        </a>
 
-                <a href="index.html">
-                    <i class="fa-solid fa-house"></i>
-                    <span>Home</span>
-                </a>
+        <a href="contact.html">
+            <i class="fa-solid fa-phone"></i>
+            <span>Contact</span>
+        </a>
 
-                <a href="services.html">
-                    <i class="fa-solid fa-heart"></i>
-                    <span>Beauty</span>
-                </a>
+        <a href="booking.html">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>Booking</span>
+        </a>
 
-                <a href="contact.html">
-                    <i class="fa-solid fa-phone"></i>
-                    <span>Contact</span>
-                </a>
+        <div id="authLinks" style="display: contents;">
+            <a href="login.html">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span>Login</span>
+            </a>
 
-                <a href="contact.html">
-                    <i class="fa-solid fa-calendar-check"></i>
-                    <span>Booking</span>
-                </a>
+            <a href="register.html">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>Register</span>
+            </a>
+        </div>
 
-            </div>
+        <div id="userLinks" style="display: none;">
+            <a href="dashboard.html">
+                <i class="fa-solid fa-user"></i>
+                <span>Dashboard</span>
+            </a>
 
-        </nav>
+            <a href="#" id="navLogout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
     </header>
 
 
@@ -161,6 +183,53 @@
     </footer>
 
     <script src="script.js"></script>
+    
+
+<script>
+    async function checkLoginStatus() {
+        try {
+            const response = await fetch(
+                'http://127.0.0.1:5001/api/auth/me',
+                {
+                    method: 'GET',
+                    credentials: 'include'
+                }
+            );
+
+            const authLinks = document.getElementById('authLinks');
+            const userLinks = document.getElementById('userLinks');
+
+            if (response.ok) {
+                authLinks.style.display = 'none';
+                userLinks.style.display = 'contents';
+            } else {
+                authLinks.style.display = 'contents';
+                userLinks.style.display = 'none';
+            }
+
+        } catch (error) {
+            console.log('Unable to check login status:', error);
+        }
+    }
+
+    checkLoginStatus();
+
+    document.getElementById('navLogout').addEventListener('click', async function (e) {
+        e.preventDefault();
+
+        try {
+            await fetch('http://127.0.0.1:5001/api/auth/logout', {
+                method: 'POST',
+                credentials: 'include'
+            });
+
+            window.location.reload();
+
+        } catch (error) {
+            alert('Logout failed. Please try again.');
+        }
+    });
+</script>
 
 </body>
 </html>

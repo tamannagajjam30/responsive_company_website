@@ -7,7 +7,10 @@ const db = mysql.createConnection({
     host: 'localhost',
     user: 'root',
     password: process.env.DB_PASSWORD,
-    database: 'nailtheory_db'
+    database: 'nailtheory_db',
+    port: 3306,
+    ssl: false,
+    allowPublicKeyRetrieval: true
 });
 
 db.connect((err) => {
