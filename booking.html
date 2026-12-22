@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -144,14 +143,85 @@
     </footer>
 
     <script>
-        document.getElementById("bookingForm").addEventListener("submit", function(event) {
-            event.preventDefault();
+        
+    document.getElementById("bookingForm").addEventListener("submit", async function(event) {
 
-            document.getElementById("bookingMessage").textContent =
-                "Thank you! Your booking request has been submitted.";
+    event.preventDefault();
+
+    const service = document.getElementById("service").value;
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+
+    const message = document.getElementById("bookingMessage");
+
+    // Convert 12-hour time into MySQL time format
+    function convertTime(timeValue) {
+        const [clock, period] = timeValue.split(" ");
+        let [hours, minutes] = clock.split(":").map(Number);
+
+        if (period === "PM" && hours !== 12) {
+            hours += 12;
+        }
+
+        if (period === "AM" && hours === 12) {
+            hours = 0;
+        }
+
+        return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:00`;
+    }
+
+    const appointmentTime = convertTime(time);
+
+    try {
+
+        const response = await fetch(
+            'http://127.0.0.1:5001/api/bookings',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include',
+
+                body: JSON.stringify({
+                    service_name: service,
+                    appointment_date: date,
+                    appointment_time: appointmentTime
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (response.ok) {
+
+            message.textContent =
+                'Appointment booked successfully! Booking ID: ' + data.bookingId;
+
+            message.style.color = 'green';
 
             this.reset();
-        });
+
+        } else {
+
+            message.textContent = data.message || 'Booking failed. Please try again.';
+            message.style.color = 'red';
+
+        }
+
+    } catch (error) {
+
+        console.error('Booking error:', error);
+
+        message.textContent =
+            'Unable to connect to the server. Please try again.';
+
+        message.style.color = 'red';
+
+    }
+
+});
+
     </script>
     
 
