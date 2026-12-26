@@ -138,12 +138,11 @@ Create a .env file in the project root directory.
 Add your MySQL password and a securely generated JWT secret.
 
 env
-DB_PASSWORD=your_mysql_password
-JWT_SECRET=your_generated_secret
+DB_PASSWORD=tamanna@0830
+JWT_SECRET=33ef39f1ebc31427121d3cfc058226329010d1b4bf95f8cc337b9386bcaedb2a
 PORT=5001
 
 
-Do not upload the .env file to GitHub.
 
 # Step 5: Start the Backend Server
 
@@ -254,7 +253,7 @@ register.png
 
 login.png
 
-dashboard.png
+booking_dashboard.png
 
 mobile_view.png
 
